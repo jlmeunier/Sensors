@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tap anywhere = refresh now; tap the gear = settings. Colors and visibility are set in SensorWidgetProvider. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_background"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp">
+
+        <LinearLayout android:id="@+id/row_pm25" style="@style/WidgetRow">
+            <TextView android:id="@+id/label_pm25" style="@style/WidgetLabel" android:text="@string/label_pm25" />
+            <TextView android:id="@+id/value_pm25" style="@style/WidgetValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/row_pm10" style="@style/WidgetRow">
+            <TextView android:id="@+id/label_pm10" style="@style/WidgetLabel" android:text="@string/label_pm10" />
+            <TextView android:id="@+id/value_pm10" style="@style/WidgetValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/row_temp" style="@style/WidgetRow">
+            <TextView android:id="@+id/label_temp" style="@style/WidgetLabel" android:text="@string/label_temp" />
+            <TextView android:id="@+id/value_temp" style="@style/WidgetValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/row_hum" style="@style/WidgetRow">
+            <TextView android:id="@+id/label_hum" style="@style/WidgetLabel" android:text="@string/label_hum" />
+            <TextView android:id="@+id/value_hum" style="@style/WidgetValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/row_pres" style="@style/WidgetRow">
+            <TextView android:id="@+id/label_pres" style="@style/WidgetLabel" android:text="@string/label_pres" />
+            <TextView android:id="@+id/value_pres" style="@style/WidgetValue" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/row_slp" style="@style/WidgetRow">
+            <TextView android:id="@+id/label_slp" style="@style/WidgetLabel" android:text="@string/label_slp" />
+            <TextView android:id="@+id/value_slp" style="@style/WidgetValue" />
+        </LinearLayout>
+
+        <!-- Time centered across the full width; the spinner sits at the end without shifting it. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp">
+
+            <TextView
+                android:id="@+id/time"
+                style="@style/WidgetText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="18dp"
+                android:alpha="0.85"
+                android:gravity="center_horizontal"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="11sp" />
+
+            <ProgressBar
+                android:id="@+id/progress"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="end|center_vertical"
+                android:indeterminate="true"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/settings"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="top|end"
+        android:padding="9dp"
+        android:alpha="0.7"
+        android:src="@drawable/ic_settings"
+        android:contentDescription="@string/settings" />
+</FrameLayout>

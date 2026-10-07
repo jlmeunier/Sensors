@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Sensor values</string>
+    <string name="widget_description">PM2.5, PM10 and temperature from sensor.community</string>
+    <string name="widget_not_configured">Tap ⚙ to configure</string>
+    <string name="settings">Settings</string>
+    <string name="label_pm25">PM2.5</string>
+    <string name="label_pm10">PM10</string>
+    <string name="label_temp">Temp</string>
+    <string name="label_hum">Hum</string>
+    <string name="label_pres">Pres</string>
+    <!-- Sea-level pressure (standard weather abbreviation). -->
+    <string name="label_slp">SLP</string>
+
+    <!-- A light shadow keeps white text readable on a transparent background. -->
+    <style name="WidgetText">
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:shadowColor">#CC000000</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:shadowDy">1</item>
+    </style>
+    <style name="WidgetRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+    <style name="WidgetLabel" parent="WidgetText">
+        <item name="android:layout_width">52dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:alpha">0.8</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="WidgetValue" parent="WidgetText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:text">—</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
