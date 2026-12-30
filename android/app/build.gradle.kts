@@ -25,7 +25,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.jlmeunier.sensors"
+        // Google Play package name: permanent once published. Differs from the Kotlin namespace above.
+        applicationId = "com.github.jlmeunier.sensors"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
