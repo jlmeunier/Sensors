@@ -6,10 +6,13 @@ PM2.5, PM10, temperature, relative humidity, pressure and sea-level pressure, wi
 - **Tap the widget** to refresh now; **tap ⚙** to open the settings.
 - Periodic refresh in the background (15 min to 24 h).
 - Settings: pollution and temperature sensor IDs, values to show, refresh period,
-  transparent or colored background, text color, 24 h / 12 h time.
+  transparent or colored background, text color, 24 h / 12 h time. NOTE: the Temperature sensor ID generally is 1+PM Sensor ID. 
 
 Not affiliated with sensor.community. Data comes from its public API
 (`https://data.sensor.community/airrohr/v1/sensor/{id}/`).
+
+![Widget on screen](store/screenshots/1-widget-small.png)
+
 
 ## Structure
 
