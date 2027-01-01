@@ -78,6 +78,12 @@ class _SettingsPageState extends State<SettingsPage> {
   final _pmId = TextEditingController();
   final _tempId = TextEditingController();
 
+  /// The temperature ID follows the pollution ID (+1) until the user types one.
+  bool _tempFollowsPm = true;
+
+  /// The temperature ID shown was filled in by the app: ask the user to check it.
+  bool _tempGuessed = false;
+
   bool _loaded = false;
   bool _openedFromWidget = false;
   bool _showTimestamp = true;
@@ -119,6 +125,9 @@ class _SettingsPageState extends State<SettingsPage> {
     setState(() {
       _pmId.text = m['pmSensorId'] as String? ?? '';
       _tempId.text = m['tempSensorId'] as String? ?? '';
+      _tempFollowsPm = _tempId.text.isEmpty || _tempId.text == _guessedTempId;
+      _tempGuessed = false;
+      if (_tempId.text.isEmpty) _guessTempId();
       _showTimestamp = m['showTimestamp'] as bool? ?? true;
       _showTemperature = m['showTemperature'] as bool? ?? true;
       _showPm25 = m['showPm25'] as bool? ?? true;
@@ -140,13 +149,28 @@ class _SettingsPageState extends State<SettingsPage> {
     });
   }
 
+  /// Stations usually register both sensors together, with consecutive IDs.
+  String get _guessedTempId {
+    final pm = int.tryParse(_pmId.text);
+    return pm == null ? '' : '${pm + 1}';
+  }
+
+  void _guessTempId() {
+    _tempId.text = _guessedTempId;
+    _tempGuessed = _tempId.text.isNotEmpty;
+  }
+
+  bool get _needsTemp =>
+      _showTemperature || _showHumidity || _showPressure || _showSeaLevelPressure;
+
   int get _backgroundArgb => ((_opacity * 255).round() << 24) | (_color.toARGB32() & 0x00FFFFFF);
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     await _channel.invokeMethod('save', {
       'pmSensorId': _pmId.text.trim(),
-      'tempSensorId': _tempId.text.trim(),
+      // Don't read a guessed sensor when none of its values are shown.
+      'tempSensorId': _tempGuessed && !_needsTemp ? '' : _tempId.text.trim(),
       'showTimestamp': _showTimestamp,
       'showTemperature': _showTemperature,
       'showPm25': _showPm25,
@@ -178,7 +202,6 @@ class _SettingsPageState extends State<SettingsPage> {
     }
     final theme = Theme.of(context);
     final needsPm = _showPm25 || _showPm10;
-    final needsTemp = _showTemperature || _showHumidity || _showPressure || _showSeaLevelPressure;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Sensor widget settings')),
@@ -210,6 +233,9 @@ class _SettingsPageState extends State<SettingsPage> {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               validator: (v) =>
                   needsPm && (v == null || v.trim().isEmpty) ? 'Needed to show PM values' : null,
+              onChanged: (_) {
+                if (_tempFollowsPm) setState(_guessTempId);
+              },
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -223,10 +249,33 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              validator: (v) => needsTemp && (v == null || v.trim().isEmpty)
+              validator: (v) => _needsTemp && (v == null || v.trim().isEmpty)
                   ? 'Needed to show temperature, humidity or pressure'
                   : null,
+              onChanged: (v) => setState(() {
+                _tempFollowsPm = v.isEmpty;
+                _tempGuessed = false;
+              }),
             ),
+            if (_tempGuessed)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.warning_amber, size: 20, color: theme.colorScheme.error),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Please check this ID. It is only a guess (pollution sensor ID + 1) '
+                        'and may belong to another station.',
+                        style: theme.textTheme.bodyMedium
+                            ?.copyWith(color: theme.colorScheme.error),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
